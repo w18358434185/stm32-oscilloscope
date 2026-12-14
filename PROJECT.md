@@ -107,6 +107,7 @@
   - **`docs/index.md`**：一次登记资料路径，之后我直接读磁盘，不用重复上传
   - **`docs/Git-CubeIDE-GitHub-Guide.md`**：Git / CubeIDE EGit / GitHub 零基础逐步操作，含报错对照表
   - **`docs/Git-Command-Cheatsheet.docx`**：日常最常用命令速查（Word 版，可打印）
+  - **`docs/Git-Branch-Merge-Rollback-Guide.docx`**：分支、合并、语义冲突、版本回退与 GitHub 同步完整指南（含 STM32 示波器例子）
 - `notes/`：每节教程的理解笔记（用 `notes/note_template.md`）
 - `experiments/`：自己写的变式代码、试验性工程
 - `.workbuddy/memory/`（工作区根下）：MEMORY.md 长期记忆 + 每日日志

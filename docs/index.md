@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | Git-CubeIDE-GitHub-Guide.md | Git 命令行 / CubeIDE EGit 图形界面 / GitHub 注册建仓 PAT 推送，零基础逐步操作 | 2026-12-13 |
 | Git-Command-Cheatsheet.docx | 日常最常用命令速查，Word 版可打印随时翻阅（三区模型、提交、撤销、分支、远程、报错速查） | 2026-12-13 |
+| Git-Branch-Merge-Rollback-Guide.docx | Git 分支、合并、文本冲突、STM32 语义冲突、版本回退、stash、标签与 GitHub 同步的完整实战指南，含示波器项目例子 | 2026-12-14 |
 
 ## 二、工作区外部的绝对路径
 
