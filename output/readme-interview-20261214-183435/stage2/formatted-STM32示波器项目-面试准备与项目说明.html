@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="docx-page-size" content="A4">
+<title>STM32 示波器项目：面试准备与项目说明</title>
+<style>
+:root {
+  --fs-h1: 18pt;
+  --fs-h2: 15pt;
+  --fs-h3: 13pt;
+  --fs-body: 12pt;
+  --fs-small: 9pt;
+  --fs-doc-title: 20pt;
+  --ff-heading: "微软雅黑", "Microsoft YaHei", sans-serif;
+  --ff-body: "微软雅黑", "Microsoft YaHei", sans-serif;
+  --ff-mono: "Consolas", "Courier New", monospace;
+  --lh-body: 1.7;
+  --lh-heading: 1.3;
+  --fw-bold: 600;
+  --fw-normal: 400;
+  --color-primary: #2563EB;
+  --color-text: #111827;
+  --color-muted: #6B7280;
+  --color-border: #E5E7EB;
+  --color-code-bg: #F9FAFB;
+  --color-callout-bg: #EEF4FB;
+  --spacing-paragraph: 0.5em;
+  --spacing-section: 2em;
+  --spacing-block: 1.2em;
+  --page-content-width: 16cm;
+  --margin-page: 2.5cm;
+}
+body {
+  max-width: var(--page-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  text-align: left;
+}
+p {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  text-align: justify;
+  text-indent: 2em;
+  margin: var(--spacing-paragraph) 0;
+}
+p.doc-title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-doc-title);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: center;
+  text-indent: 0;
+  line-height: var(--lh-heading);
+  margin: 0 0 1.2em 0;
+}
+p.doc-subtitle {
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+  text-align: center;
+  text-indent: 0;
+  margin: 0 0 2em 0;
+}
+h1 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  line-height: var(--lh-heading);
+  text-align: left;
+  margin: var(--spacing-section) 0 0.6em 0;
+}
+h2 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  line-height: var(--lh-heading);
+  text-align: left;
+  margin: 1.4em 0 0.5em 0;
+}
+ul, ol {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  margin: 0.5em 0 0.8em 0;
+  padding-left: 1.8em;
+}
+li {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  margin: 0.35em 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--fs-body);
+  margin: 0.6em 0 1em 0;
+}
+table.code-block td {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-small);
+  background: var(--color-code-bg);
+  border-left: 3px solid var(--color-border);
+  padding: 0.6em 0.9em;
+  text-align: left;
+  text-indent: 0;
+  line-height: 1.5;
+}
+@page { @bottom-center { content: counter(page); } }
+</style>
+</head>
+<body>
+<section role="body">
+
+<p class="doc-title">STM32 示波器项目：面试准备与项目说明</p>
+<p class="doc-subtitle">个人学习项目 · 简历写法 · 面试话术 · 学习方法</p>
+
+<h1>一、这份文档是干什么的</h1>
+<p>这份文档解决三个问题：这个项目在面试里值多少钱、简历上怎么写、面试官问起来怎么答。同时把“边做边记笔记”的方法固化下来，让项目本身变成一份可以持续增值的面试素材。</p>
+<p>适用场景：校招、实习、社招转嵌入式方向时的项目陈述与追问应对。</p>
+
+<h1>二、先想清楚：这个项目到底有什么用</h1>
+<p>很多人以为面试项目要看“功能多不多、指标高不高”。对初级和实习岗位来说，这个判断是错的。面试官真正在验证三件事。</p>
+<p>第一，你是不是真的动手做过。一个能讲清楚“ADC 采样为什么用 DMA、双缓冲怎么切换、中断优先级怎么配”的人，和一个只会背“我用了 STM32 和 FreeRTOS”的人，差距不在知识量，在有没有真的被硬件坑过。</p>
+<p>第二，你遇到问题时的排查路径。这才是最值钱的部分。硬件调试的坑有很强的共性：现象诡异、原因隐蔽、需要分层定位。你能说清楚“现象是什么、我先怀疑什么、怎么排除、最后根因在哪”，面试官就能判断你以后能不能独立干活。</p>
+<p>第三，你的学习方式是否可持续。一个持续提交、有笔记、有踩坑记录、提交信息写得清楚的仓库，本身就是证据。它证明你不是临时抱佛脚刷个项目，而是在长期输出。</p>
+<p>所以这个项目的价值不在“示波器”这三个字，而在过程留痕。这也是为什么“边做边记、每天同步到 GitHub”是对的——它把学习过程本身变成了可展示的资产。</p>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:0.5em 0.8em;text-indent:0">&nbsp;&nbsp;减分的情况也要清楚：仓库里只有教程原代码、没有自己的改造；提交记录全是 “update”；没有 README 说明；功能没做完却写成“已完成”。这些比没有项目还伤，因为面试官会认为你不严谨。</p>
+
+<h1>三、简历上怎么写</h1>
+<p>关键原则：每一句都要能被追问，不能有一句是编的。</p>
+
+<h2>3.1 现在就能用的写法（项目进行中）</h2>
+<ul>
+  <li>个人项目｜STM32 数字示波器（学习进行中）</li>
+  <li>基于 STM32F103RCT6 与 FreeRTOS，参考开源教程从零搭建工程，目标实现信号采集与波形显示</li>
+  <li>使用 STM32CubeIDE 完成工程配置，通过 .gitignore 管理嵌入式编译产物，只提交源码与工程定义文件</li>
+  <li>代码与学习笔记托管于 GitHub，全程使用 Git 进行版本管理（分支、标签、远程同步、版本回退）</li>
+  <li>项目地址：github.com/你的用户名/stm32-oscilloscope</li>
+</ul>
+<p>“学习进行中”这几个字不丢人，反而是加分项：它说明你诚实，而且知道自己的边界。面试官对初级候选人的期待本来就是“基础和潜力”，不是“什么都会”。</p>
+
+<h2>3.2 做完之后才换的写法（目标模板）</h2>
+<ul>
+  <li>个人项目｜基于 STM32F103 的数字示波器</li>
+  <li>独立完成硬件选型到软件实现的完整开发，主控 STM32F103RCT6（72MHz，片上 12 位 ADC）</li>
+  <li>使用 ADC 与 DMA 实现连续采样，FreeRTOS 多任务架构分离采集、处理、显示</li>
+  <li>实现边沿触发与自动触发，SPI TFT 实时波形刷新</li>
+  <li>使用 Git 管理版本迭代，完整代码见 GitHub 仓库</li>
+</ul>
+<p>注意：这里每一条（DMA、触发方式、刷新率）都必须是你真做出来的。没做的删掉，不要留。</p>
+
+<h2>3.3 简历上的三个细节</h2>
+<p>第一，项目名后面注明“个人项目”或“学习项目”，不要写“参与”“负责”这种暗示团队工作的词——面试官一问团队规模就尴尬。</p>
+<p>第二，链接用仓库根地址，不要贴文件路径。面试官点进去第一眼要看到 README。</p>
+<p>第三，如果加了 LICENSE，可以写“开源”；没有 LICENSE 只能说“代码公开”。这不是文字游戏，是法律事实。</p>
+
+<h1>四、面试时怎么讲</h1>
+<p>面试讲项目，最忌讳流水账。推荐用“定位—过程—细节—反思”四段式，控制在两分钟内，然后等面试官追问。</p>
+
+<h2>4.1 开场：一句话定位</h2>
+<p>“这是我自学嵌入式时做的个人项目，基于 STM32F103 做一个数字示波器，目前还在推进中。整个项目我用 Git 管理，学习笔记和踩坑记录都同步在 GitHub 上。”</p>
+<p>这句话交代了三件事：项目性质、技术栈、当前状态。主动说“进行中”是加分，不是减分——它让你后面的所有回答都不必心虚。</p>
+
+<h2>4.2 展开：讲你真正搞懂的那部分</h2>
+<p>不要平铺所有模块，挑一个你真的吃透的讲。以 ADC 采集为例，可以这样说：采集这块用 ADC 加 DMA，让 DMA 在后台搬运数据、CPU 不参与，这样采样率才上得去；缓冲区用双缓冲，DMA 填一半的时候任务去处理另一半，处理完再切换，读写就不会打架。这里踩过坑，一开始没处理半传输和全传输的边界，波形会撕裂，后来定位到是任务在 DMA 写的同时读了同一块内存。</p>
+<p>这段话里有机制（DMA 脱离 CPU）、有设计（双缓冲）、有踩坑（边界处理）、有根因（读写竞争）。信息密度高，而且每一句都能被继续追问。</p>
+
+<h2>4.3 如果被问“这个项目最难的地方”</h2>
+<p>不要说“都挺难的”。挑一个具体的、有排查过程的问题：最难的是第一次遇到 HardFault，程序跑着跑着就卡死，也没有任何提示。先确认是不是栈溢出，把任务栈调大，没用；然后用调试器看 LR 和 PC 寄存器，定位到出错的那条指令；最后发现是在中断里调用了非 FromISR 版本的 API，FreeRTOS 不允许在中断上下文里用会阻塞的接口。</p>
+<p>这个回答展示了完整的排查链条：先猜最常见原因、验证、再用工具定位、最后找到根因。面试官会顺着问“FromISR 版本和普通版本有什么区别”，你答得上来，这轮就稳了。</p>
+
+<h2>4.4 追问应对：几条通用原则</h2>
+<p>会的就展开，不会的就说不会。被问到没做过的模块，标准答案是“这块我还没做到，我的计划是用什么方案，但还没有实际验证”。硬编答案被追问两层就穿帮，代价远大于承认不会。</p>
+<p>往你熟悉的地方引。面试官问 A，你对 A 只有七成把握、对 B 有十成，可以在回答 A 时带一句“这个问题和 B 那里有个类似的点”，把话题引过去。</p>
+<p>多用“因为……所以……”。描述任何技术选择时带上理由。例如：用 FreeRTOS 不用裸机，是因为采集、显示、按键这三种任务的实时性要求不同，用 RTOS 可以按优先级调度，不用自己写状态机轮询。有因果的技术表述，听起来就比罗列名词专业。</p>
+
+<h1>五、边做边记：这套方法怎么运转</h1>
+<p>这是让项目持续增值的核心。做法很简单，但要坚持。</p>
+
+<h2>5.1 笔记的固定结构</h2>
+<p>每篇笔记（notes/YYYY-MM-DD.md）只写三块。今天做了什么，一两句话，不要写成日记；搞懂了什么机制，用自己的话讲一遍，检验标准是能不能不看资料给一个外行讲明白；遇到的问题，按“现象、排查、根因、解法、防复发”五步记。</p>
+<p>第三块是最值钱的。面试时你脑子里能立刻调出来的技术故事，都是从这里来的。</p>
+
+<h2>5.2 踩坑记录的作用</h2>
+<p>在项目文档里维护的那张踩坑表（现象、根因、解法、防复发规则），表面上是为了“下次不犯同样的错”，实际上它有两个更重要的用途。</p>
+<p>第一，它是你的面试题库。每一条踩坑记录，都是一个可以展开讲的技术故事。面试前翻一遍，比背八股有用得多。</p>
+<p>第二，它证明你有工程习惯。大部分初学者踩完坑就过去了，不会沉淀。你有记录，说明你在有意识地积累，这是很明确的加分项。</p>
+
+<h2>5.3 提交习惯</h2>
+<p>不要攒一天一提交。解决一个具体问题就提交一次，提交信息写清楚在干什么：</p>
+<table class="code-block">
+  <tbody><tr><td>修复 ADC DMA 半传输中断导致波形撕裂：缓冲区改为双缓冲</td></tr></tbody>
+</table>
+<p>半年后回头看，这条提交记录本身就是一份技术履历。面试官如果打开你的提交历史，看到的是这样的信息，印象完全不同。</p>
+
+<h2>5.4 同步到 GitHub 的节奏</h2>
+<p>每天结束前推一次就够了。注意事项有三条。笔记里绝对不能出现 token、密码、个人手机号，公开仓库一旦泄露，要立刻去对应平台撤销。教程的原始代码不要整段提交，可以参考、可以改，但放进自己仓库的应该是你的理解和改造。每个模块做完，更新 README 里的进度表，那是给面试官看的项目看板。</p>
+
+<h1>六、面试前的一小时该做什么</h1>
+<p>打开仓库，从头翻一遍提交记录，回忆每个提交解决了什么问题。读一遍自己所有的踩坑记录，挑出三个最有技术含量的，每个准备两分钟的口头版本。打开 README，确认进度表是最新的。最后想清楚一个问题的答案：“这个项目如果继续做，下一步做什么？”面试官很爱问这个，答得好能体现你有规划能力。</p>
+
+<h1>七、几条底线</h1>
+<p>不编造。没做的功能不写，不会的技术说不熟。面试是双向选择，靠包装进去的岗位，干起来也痛苦。</p>
+<p>不复制。教程代码可以用来学、用来改，但不要当成自己的成果。这既是诚信问题，也有版权风险。</p>
+<p>不泄露。公开仓库里不要出现任何密钥、密码、公司内部资料。</p>
+<p>保持更新。一个三个月没动过的仓库，比没有仓库更尴尬。哪怕每周只提交一次笔记，也比停在原地强。</p>
+
+</section>
+</body>
+</html>
