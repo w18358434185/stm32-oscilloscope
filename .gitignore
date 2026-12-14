@@ -1,0 +1,51 @@
+# STM32 / 嵌入式项目 .gitignore
+# 原则：只忽略「自动生成」的东西，源码、工程文件、手册必须保留。
+# 千万别把 .c / .h / .s / .ioc / .uvprojx / .md 加进来。
+
+# Keil MDK 生成物
+Objects/
+Listings/
+DebugConfig/
+RTE/
+*.uvoptx
+*.uvguix.*
+*.dep
+*.d
+*.crf
+*.o
+*.axf
+*.hex
+*.bin
+*.elf
+*.map
+*.lnp
+*.htm
+*.bak
+*.scr
+
+# STM32CubeIDE / Eclipse 生成物
+# 注意：.project / .cproject / .ioc / *.ld 是工程定义与配置，必须提交，
+# 忽略后别人 clone 会报 "No project found"。这里只忽略个人化配置。
+Debug/
+Release/
+.settings/
+.metadata/
+*.launch
+
+# IAR 生成物
+EWARM/**/Obj/
+EWARM/**/List/
+
+# 通用编译输出
+build/
+out/
+*.obj
+*.lst
+*.su
+*.log
+
+# 编辑器与系统
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
