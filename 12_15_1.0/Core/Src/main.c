@@ -62,34 +62,7 @@ static void MX_TIM7_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-/*
- * LED1任务
- * 实现LED1每1000ms亮灭
- */
-void vLED1Task(void*pvParameters)
-{
-	for(;;)
-	{
-		HAL_GPIO_WritePin(GPIOC, GPIO_Pin_3, GPIO_PIN_SET);
-		vTaskDelay(pdMS_TO_TICKS(1000));
-		HAL_GPIO_WritePin(LED1_GPIO_Port,LED1_GPIO_Pin,GPIO_PIN_RESET);
-		vTaskDelay(pdMS_TO_TICKS(1000));
-	}
-}
-/*
- * LED3任务
- * 实现LED3每200ms亮灭
- */
-void vLED3Task(void*pvParameters)
-{
-	for(;;)
-	{
-		HAL_GPIO_WritePin(LED3_GPIO_Port,LED3_GPIO_Pin,GPIO_PIN_SET);
-		vTaskDelay(pdMS_TO_TICKS(200));
-		HAL_GPIO_WritePin(LED3_GPIO_Port,LED3_GPIO_Pin,GPIO_PIN_RESET);
-		vTaskDelay(pdMS_TO_TICKS(200));
-	}
-}
+
 
 /* 栈溢出钩子：configCHECK_FOR_STACK_OVERFLOW=2 时必须由应用提供，
    检测到某个任务爆栈时调用。调试时在 for(;;) 处打断点，
@@ -138,14 +111,7 @@ int main(void)
   MX_TIM7_Init();
   /* USER CODE BEGIN 2 */
 
-  /*
-   * 创建任务，并启动调度器
-   * 任务：vLED1Task,vLED3Task
-   */
-  xTaskCreate(vLED1Task,"LED1",128,NULL,1,NULL);
-  xTaskCreate(vLED3Task,"LED3",128,NULL,1,NULL);
-
-  vTaskStartScheduler();
+  DAC_DMA_Init();
 
 
 
@@ -269,7 +235,7 @@ static void MX_TIM7_Init(void)
   {
     Error_Handler();
   }
-  sMasterConfig.MasterOutputTrigger = TIM_TRGO_ENABLE;
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_UPDATE;
   sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
   if (HAL_TIMEx_MasterConfigSynchronization(&htim7, &sMasterConfig) != HAL_OK)
   {

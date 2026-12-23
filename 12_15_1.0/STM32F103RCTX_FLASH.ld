@@ -1,4 +1,4 @@
-gfttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttfffffffffffffffffffffffffffffffffffff/*
+/*
 ******************************************************************************
 **
 ** @file        : LinkerScript.ld
