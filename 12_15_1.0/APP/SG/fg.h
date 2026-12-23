@@ -31,10 +31,11 @@ extern "C" {
 /* 波形类型枚举：正弦 / 方波 / 三角波 */
 
 /* ---------------------------- 全局变量声明 ----------------------------- */
-/* 波形表定义在 fg.c（Flash），DMA 直接搬运；.h 只做 extern 声明 */
+/* 外设句柄由 main.c 定义，本模块使用 */
 extern DAC_HandleTypeDef hdac;
 extern DMA_HandleTypeDef hdma_dac_ch1;
 extern TIM_HandleTypeDef htim7;
+
 /* ---------------------------- 函数接口声明 ----------------------------- */
 
 /**

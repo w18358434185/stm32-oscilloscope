@@ -6,16 +6,14 @@
  * @version 1.0
  *
  * @details
- *   功能：输出正弦波、方波、三角波，频率范围 10 Hz ~ 50 kHz。
- *   原理：TIM7 TRGO 触发 DAC，DMA2_Channel3 循环搬运 Flash 中的波形表
- *         到 DAC_DHR12R1；切换波形时只修改 DMA 源地址。
+ *   功能：输出 256 点正弦波，当前固定频率约 3.90625 Hz。
+ *   原理：TIM7 Update 事件经 TRGO 触发 DAC，DMA2_Channel3 循环搬运
+ *         Flash 中的波形表到 DAC_DHR12R1。
  *   资源：PA4(DAC_OUT1)、TIM7(TRGO=Update)、DMA2_Channel3(Circular/HalfWord)。
- *   控制：KEY1 选择波形与频率档位，KEY_UP / KEY_DOWN 调整波形与频率。
  *
  * @note
- *   频率公式：f = TIM7_CLK / ((PSC + 1) * (ARR + 1))，TIM7_CLK = 72 MHz。
- *   分档策略：f < 11 kHz 时 PSC = 119；f >= 11 kHz 时 PSC = 0，
- *             ARR = TIM7_CLK / ((PSC + 1) * f) - 1。
+ *   波形频率：f_wave = TIM7_CLK / ((PSC + 1) * (ARR + 1) * FG_WAVE_POINTS)。
+ *   当前 TIM7_CLK = 72 MHz、PSC = 119、ARR = 599、FG_WAVE_POINTS = 256。
  */
 
 #include "fg.h"
@@ -24,11 +22,10 @@
  * @brief 256 点正弦波 DAC 码值表（12 位右对齐，Flash 常量）
  *
  * @details
- *   生成公式：D[i] = round((1.0 + 1.0 * sin(2*pi*i/64)) / VREF * 4095)
- *   当前按 VREF = 3.3V 生成，码值范围 0 ~ 2482（PA4 = 0 ~ 2V），
- *   经后级 (Vin-1)*2 后对应 TP1 = -2 ~ +2V 双极性输出。
- *   实测 VDDA 若不是 3.3V，需按新 VREF 重算本表并同步修改 fg.h 中的码值宏。
- *   64 点为折中：20 kHz 以下台阶够小，50 kHz 时 ARR 仍有 ~22，旋钮可调。
+ *   生成公式：D[i] = round((1.0 + sin(2*pi*i/256)) / 3.3 * 4095)。
+ *   码值范围 0 ~ 2482（PA4 = 0 ~ 2V），经后级 (Vin-1)*2 后对应
+ *   TP1 = -2 ~ +2V 双极性输出。
+ *   实测 VDDA 若不是 3.3V，需按实际 VREF 重算本表并同步修改 fg.h 中的码值宏。
  */
 const uint16_t g_sinWave[FG_WAVE_POINTS] = {
 		1241, 1271, 1302, 1332, 1363, 1393,
@@ -65,14 +62,17 @@ const uint16_t g_sinWave[FG_WAVE_POINTS] = {
  *   调用前必须已完成 MX_DMA_Init()、MX_DAC_Init() 和 MX_TIM7_Init()，
  *   且 DMA 已通过 HAL_DAC_MspInit() 与 DAC 通道 1 绑定。
  */
-static uint16_t a=2482;
 void DAC_DMA_Init(void)
 {
-	//测试
-	//uint16_t a=0;
-	//#1.开启DAC+DMA
-	HAL_DAC_Start_DMA(&hdac,DAC_CHANNEL_1, (const uint32_t*)&a,1, DAC_ALIGN_12B_R);
-	//HAL_DAC_Start_DMA(&hdac,DAC_CHANNEL_1, (const uint32_t*)g_sinWave, FG_WAVE_POINTS, DAC_ALIGN_12B_R);
-	//#2.开启定时器
-	HAL_TIM_Base_Start(&htim7);
+    if (HAL_DAC_Start_DMA(&hdac, DAC_CHANNEL_1,
+                          (const uint32_t *)g_sinWave,
+                          FG_WAVE_POINTS, DAC_ALIGN_12B_R) != HAL_OK)
+    {
+        Error_Handler();
+    }
+
+    if (HAL_TIM_Base_Start(&htim7) != HAL_OK)
+    {
+        Error_Handler();
+    }
 }
