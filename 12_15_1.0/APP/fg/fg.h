@@ -39,9 +39,11 @@ extern TIM_HandleTypeDef htim7;
 /* ---------------------------- 函数接口声明 ----------------------------- */
 
 /**
- * @brief   启动 DAC 波形输出
- * @details 启动 DAC DMA 传输，并启动 TIM7 提供转换触发。
- * @note    调用前需完成 DMA、DAC 和 TIM7 的初始化。
+ * @brief   启动 DAC 正弦波输出
+ * @param   None
+ * @retval  None
+ * @note    调用前必须完成 MX_DMA_Init()、MX_DAC_Init() 和 MX_TIM7_Init()。
+ *          启动失败时进入 Error_Handler()。
  */
 void DAC_DMA_Init(void);
 #ifdef __cplusplus
